@@ -1,0 +1,40 @@
+.drop-frame { position: fixed; inset: 8px; border: 1px dashed var(--ink); pointer-events: none; z-index: 5; }
+
+.tool {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 12, 16, 0.92);
+  width: min(322px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 3;
+}
+.tool.side { left: var(--edge); transform: none; }
+.tool-head, .tool-key, .tool-done, .tool-note { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
+.tool-head { display: flex; justify-content: space-between; color: var(--dim); }
+.tool-done { color: var(--ink); border-bottom: 1px solid var(--line); }
+.tool-text { width: 100%; padding: 6px 8px; background: var(--field); border: 1px solid var(--line); border-radius: 0; font-size: 14px; letter-spacing: 0.12em; }
+.tool-paint {
+  width: 300px;
+  max-width: 100%;
+  max-height: calc(100vh - 230px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  align-self: center;
+  border: 1px solid var(--line);
+  filter: brightness(0.75);            /* dimmed to look at, not to the machine */
+  cursor: crosshair;
+  touch-action: none;
+}
+.tool-row { display: flex; gap: 8px; }
+.tool-key { flex: 1; padding: 6px; background: var(--field); border: 1px solid var(--line); color: var(--dim); }
+.tool-key[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+.tool-video { width: 120px; align-self: center; border: 1px solid var(--line); transform: scaleX(-1); }
+.tool-note { color: var(--dim); text-align: center; }
+@media (max-width: 720px) {
+  .tool { bottom: 104px; }
+  .tool.side { bottom: 12px; left: 12px; right: 12px; margin: 0 auto; }
+}

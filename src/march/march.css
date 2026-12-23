@@ -1,0 +1,34 @@
+/* The itinerary and the one thing the march says. Quiet, both. */
+#readout {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 4px #000, 0 0 2px #000;
+  pointer-events: none;
+}
+#ui > #readout, #ui > #thalatta { pointer-events: none; }
+#thalatta {
+  position: absolute;
+  top: 24%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  letter-spacing: 0.5em;
+  text-shadow: 0 0 8px #000, 0 0 2px #000;
+  opacity: 0;
+}
+#ui > #thalatta { transition: opacity 2.5s; }
+#thalatta.show { opacity: 1; }
+#thalatta p { font-size: 16px; }
+#thalatta small { display: block; margin-top: 8px; font-size: 10px; letter-spacing: 0.34em; }
+@media (max-width: 720px) {
+  #readout { bottom: 112px; letter-spacing: 0.1em; }
+  #thalatta { letter-spacing: 0.3em; }
+}
+@media (prefers-reduced-motion: reduce) { #ui > #thalatta { transition: none; } }
